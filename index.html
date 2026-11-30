@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>어디가지?</title>
 <meta name="description" content="공강 시간에 갈 곳 없는 사람들을 위한 웹사이트. 가천대학교 공식 시간표로 지금 비어 있는 강의실을 캠퍼스 지도에서 찾아요.">
 <meta property="og:type" content="website">
@@ -16,7 +17,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@900&family=M+PLUS+Rounded+1c:wght@800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: header, a day/time button with room search, then the drawn campus map beside one panel that steps building list -> building's free rooms -> room timetable.
-   Look: a hand-drawn campus guide map. Cream paper, forest-green outlines, sign-board frames, round numbered markers. */
+   Look: a hand-drawn campus guide map. Cream paper, forest-green outlines, sign-board frames, round numbered markers.
+   Light only, on purpose: the page is opened from a QR code on the printed map and should look like that map. */
 :root {
   --paper: #F6F3EA; --card: #FFFEFA; --ink: #1B2A1F; --ink-2: #47574B; --ink-3: #667367; --rule: #DDDCCB; --line: #1F3A28; --shadow: #1F3A28; --green: #5FBB58; --green-ink: #16301F; --accent: #1877C2; --accent-soft: #DDEFFB; --accent-line: #7FBDE8; --on-accent: #FFFFFF; --free: #1D7431; --free-bg: #E8F5DF; --free-line: #5FBB58; --maybe: #875000; --maybe-bg: #FFF2D0; --maybe-line: #EFA62A; --soon-bg: #EEEDE3; --soon-line: #B9BDAE; --band: #1877C226; --danger: #B3362B; --campus: #6FC164; --road: #F4F8E8; --road-major: #F4F8E8; --road-out: #E6E8D8; --path: #D5ECC6; --halo: #FFFEFA; --b-idle: #5DB055; --b-busy: #A3B5A0; --g1: #C9E8BA; --g2: #E9F6DF; --g3: #FFFFFF; --field: #EDBB7E; --deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%23D9EBCB' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%23F6F3EA' stroke-width='3' stroke-dasharray='15 15'/%3E%3C/svg%3E"); color-scheme: light;
   --sans: "IBM Plex Sans", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -25,10 +27,6 @@
   --doodle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 20' fill='none' stroke='%2316301F' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 17L31 4l6 7 6-6 12 12M92 15l3-6M98 15l-1-7M102 15l3-5M148 16h19a4.5 4.5 0 0 0-1-9 6.500 6.500 0 0 0-12-1 5 5 0 0 0-6 10zM226 18v-6M226 3l-5 9h10zM268 15l3-6M274 15l-1-7M278 15l3-5'/%3E%3C/svg%3E"); --spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c.9 5.600 3.400 8.100 10 10-6.600 1.900-9.100 4.400-10 10-.9-5.600-3.400-8.100-10-10 6.600-1.900 9.100-4.400 10-10z' fill='none' stroke='%23000' stroke-width='2.200' stroke-linejoin='round'/%3E%3C/svg%3E");
   --rh: 40px; --bw: 2.5px;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #0F1812; --card: #17231A; --ink: #E9F1E6; --ink-2: #AFBEAE; --ink-3: #87988A; --rule: #2B3B2E; --line: #5E8C65; --shadow: #060B07; --green: #2E7D3B; --green-ink: #0C1A10; --accent: #72C0F4; --accent-soft: #143049; --accent-line: #2F6C9C; --on-accent: #0B1620; --free: #93DD88; --free-bg: #17331C; --free-line: #3F8C46; --maybe: #F3C267; --maybe-bg: #33280F; --maybe-line: #8C6C1F; --soon-bg: #1D2A20; --soon-line: #40513F; --band: #72C0F42B; --danger: #F2A097; --campus: #234F2D; --road: #3B7046; --road-major: #3B7046; --road-out: #222F25; --path: #2E5E38; --halo: #0E1A11; --b-idle: #1D4326; --b-busy: #3B4B3D; --g1: #3F8348; --g2: #6CB56D; --g3: #B4E6A8; --field: #6E5435; --deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%2316261A' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%230F1812' stroke-width='3' stroke-dasharray='15 15'/%3E%3C/svg%3E"); color-scheme: dark; } }
-:root[data-theme="dark"] { --paper: #0F1812; --card: #17231A; --ink: #E9F1E6; --ink-2: #AFBEAE; --ink-3: #87988A; --rule: #2B3B2E; --line: #5E8C65; --shadow: #060B07; --green: #2E7D3B; --green-ink: #0C1A10; --accent: #72C0F4; --accent-soft: #143049; --accent-line: #2F6C9C; --on-accent: #0B1620; --free: #93DD88; --free-bg: #17331C; --free-line: #3F8C46; --maybe: #F3C267; --maybe-bg: #33280F; --maybe-line: #8C6C1F; --soon-bg: #1D2A20; --soon-line: #40513F; --band: #72C0F42B; --danger: #F2A097; --campus: #234F2D; --road: #3B7046; --road-major: #3B7046; --road-out: #222F25; --path: #2E5E38; --halo: #0E1A11; --b-idle: #1D4326; --b-busy: #3B4B3D; --g1: #3F8348; --g2: #6CB56D; --g3: #B4E6A8; --field: #6E5435; --deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%2316261A' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%230F1812' stroke-width='3' stroke-dasharray='15 15'/%3E%3C/svg%3E"); color-scheme: dark; }
-html:root[data-mode="light"] { --paper: #F6F3EA; --card: #FFFEFA; --ink: #1B2A1F; --ink-2: #47574B; --ink-3: #667367; --rule: #DDDCCB; --line: #1F3A28; --shadow: #1F3A28; --green: #5FBB58; --green-ink: #16301F; --accent: #1877C2; --accent-soft: #DDEFFB; --accent-line: #7FBDE8; --on-accent: #FFFFFF; --free: #1D7431; --free-bg: #E8F5DF; --free-line: #5FBB58; --maybe: #875000; --maybe-bg: #FFF2D0; --maybe-line: #EFA62A; --soon-bg: #EEEDE3; --soon-line: #B9BDAE; --band: #1877C226; --danger: #B3362B; --campus: #6FC164; --road: #F4F8E8; --road-major: #F4F8E8; --road-out: #E6E8D8; --path: #D5ECC6; --halo: #FFFEFA; --b-idle: #5DB055; --b-busy: #A3B5A0; --g1: #C9E8BA; --g2: #E9F6DF; --g3: #FFFFFF; --field: #EDBB7E; --deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%23D9EBCB' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%23F6F3EA' stroke-width='3' stroke-dasharray='15 15'/%3E%3C/svg%3E"); color-scheme: light; }
-html:root[data-mode="dark"] { --paper: #0F1812; --card: #17231A; --ink: #E9F1E6; --ink-2: #AFBEAE; --ink-3: #87988A; --rule: #2B3B2E; --line: #5E8C65; --shadow: #060B07; --green: #2E7D3B; --green-ink: #0C1A10; --accent: #72C0F4; --accent-soft: #143049; --accent-line: #2F6C9C; --on-accent: #0B1620; --free: #93DD88; --free-bg: #17331C; --free-line: #3F8C46; --maybe: #F3C267; --maybe-bg: #33280F; --maybe-line: #8C6C1F; --soon-bg: #1D2A20; --soon-line: #40513F; --band: #72C0F42B; --danger: #F2A097; --campus: #234F2D; --road: #3B7046; --road-major: #3B7046; --road-out: #222F25; --path: #2E5E38; --halo: #0E1A11; --b-idle: #1D4326; --b-busy: #3B4B3D; --g1: #3F8348; --g2: #6CB56D; --g3: #B4E6A8; --field: #6E5435; --deco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%2316261A' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M455 -30C380 70 590 130 520 235S395 345 490 470' fill='none' stroke='%230F1812' stroke-width='3' stroke-dasharray='15 15'/%3E%3C/svg%3E"); color-scheme: dark; }
 html[lang="en"], html[lang="vi"], html[lang="mn"] { --display: "Nunito", "Jua", "IBM Plex Sans KR", system-ui, sans-serif; --dw: 900; }
 html[lang="ja"] { --sans: "IBM Plex Sans", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "IBM Plex Sans KR", system-ui, sans-serif; --display: "M PLUS Rounded 1c", "Jua", "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif; --dw: 800; }
 html[lang="zh"] { --sans: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "IBM Plex Sans KR", system-ui, sans-serif; --display: "Nunito", "PingFang SC", "Microsoft YaHei", "Jua", system-ui, sans-serif; --dw: 900; }
@@ -62,8 +60,6 @@ button { cursor: pointer; }
 .seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 8px; color: var(--ink-2); font-weight: 600; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .seg button:not([aria-pressed="true"]):hover { background: var(--free-bg); color: var(--ink); }
-.seg.icon button { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; }
-.seg.icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .lang { min-height: 41px; padding: 6px 10px; border: var(--bw) solid var(--line); border-radius: 13px; background: var(--card); color: var(--ink); font-weight: 600; }
 
 /* ---------- day/time button, room search ---------- */
@@ -117,6 +113,9 @@ button { cursor: pointer; }
 .summary .counts { color: var(--ink-2); font-size: 14.5px; font-weight: 500; }
 .summary .counts b { font-size: 20px; color: var(--ink); }
 .summary .counts .f { color: var(--free); } .summary .counts .m { color: var(--maybe); }
+.sumbox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.tap-hint { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 3px 14px 3px 4px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 700; line-height: 1.4; }
+.tap-hint::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2316301F' d='M12 22s-7-6.3-7-12a7 7 0 1 1 14 0c0 5.7-7 12-7 12z'/%3E%3Ccircle cx='12' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E") center / 15px no-repeat; }
 
 /* ---------- sign-board frames (map, panel) ---------- */
 .frame { margin: 0; min-width: 0; padding: 26px 8px 8px; background: var(--green) var(--doodle) round no-repeat left top 3px / auto 20px; border: var(--bw) solid var(--line); border-radius: 20px; }
@@ -264,7 +263,6 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) { .plate, .seg button, .rank button { transition: background-color .12s, border-color .12s; } .when-btn .chev { transition: transform .15s; } }
 @media (prefers-reduced-motion: reduce) { .m-b { transition: none; } }
 </style>
-<script>try { var t0 = localStorage.getItem('gc.theme'); if (t0 === 'light' || t0 === 'dark') document.documentElement.setAttribute('data-mode', t0); } catch (e) {}</script>
 </head>
 <body>
 
@@ -279,11 +277,6 @@ button { cursor: pointer; }
       <div class="seg" id="campusSeg" aria-label="캠퍼스" data-i18n-aria="campus">
         <button type="button" data-c="G" aria-pressed="true" data-i18n="global">글로벌캠퍼스</button>
         <button type="button" data-c="M" aria-pressed="false" data-i18n="medical">메디컬캠퍼스</button>
-      </div>
-      <div class="seg icon" id="themeSeg" aria-label="화면 모드" data-i18n-aria="theme">
-        <button type="button" data-t="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정 따르기" data-i18n-aria="themeSystem" data-i18n-title="themeSystem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
-        <button type="button" data-t="light" aria-pressed="false" aria-label="라이트 모드" title="라이트 모드" data-i18n-aria="themeLight" data-i18n-title="themeLight"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-        <button type="button" data-t="dark" aria-pressed="false" aria-label="다크 모드" title="다크 모드" data-i18n-aria="themeDark" data-i18n-title="themeDark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       </div>
       <select id="langSel" class="lang" aria-label="언어" data-i18n-aria="lang"></select>
     </div>
@@ -320,7 +313,10 @@ button { cursor: pointer; }
     </div>
   </section>
 
-  <p class="summary" id="summary"><span class="loading" data-i18n="loading">시간표 불러오는 중…</span></p>
+  <div class="sumbox">
+    <p class="summary" id="summary"><span class="loading" data-i18n="loading">시간표 불러오는 중…</span></p>
+    <p class="tap-hint" id="tapHint" data-i18n="tapHint" hidden>지도에서 건물을 눌러 자세한 강의실을 확인하세요</p>
+  </div>
   <div id="mapView">
     <div class="mapwrap">
       <div id="mapMain"></div>
@@ -360,13 +356,13 @@ button { cursor: pointer; }
       days: ['월', '화', '수', '목', '금', '토', '일'], daysFull: ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'],
       terms: { '10': '1학기', '11': '여름계절', '20': '2학기', '21': '겨울계절' }, sem: (y, t) => `${y}년 ${t}`,
       loadingSchool: '학교 시간표를 불러오는 중', campus: '캠퍼스', global: '글로벌캠퍼스', medical: '메디컬캠퍼스',
-      theme: '화면 모드', themeSystem: '시스템 설정 따르기', themeLight: '라이트 모드', themeDark: '다크 모드', lang: '언어',
+      lang: '언어',
       filters: '찾기 조건', day: '요일', time: '시간', now: '지금', changeTime: '요일·시간 바꾸기', byHour: '시간대별 빈 강의실', barAria: (h, n) => `${h}, 빈 강의실 ${n}곳`, roomSearch: '강의실 시간표 보기', show: '보기', semester: '학기', loading: '시간표 불러오는 중…',
       weeks: (n) => `${n}주 수업`, multi: '여러 강의실', noMore: '이후 수업 없음', free: '비어 있음', maybe: '확인 필요', busy: '수업 중', nowPrefix: '지금 · ',
       counts: (f, m, b) => `빈 강의실 <b class="f">${f}</b>곳 · 확인 필요 <b class="m">${m}</b>곳 · 수업 중 <b>${b}</b>곳`,
-      cardsFallback: '지도 데이터를 불러오지 못해서 건물 카드로 보여드려요.', mapAria: (c) => `${c} 지도. 건물 색이 진할수록 빈 강의실이 많아요.`,
+      cardsFallback: '지도 데이터를 불러오지 못해서 건물 카드로 보여드려요.', mapAria: (c) => `${c} 지도. 건물 색이 밝을수록 빈 강의실이 많아요.`,
       freeRooms: '빈 강의실', noClasses: '수업 없음', noMapPos: '지도 위치 없음', buildings: '건물',
-      hintMap: '지도에서 건물이나 숫자를 눌러도 돼요.', hintCards: '카드를 누르면 빈 강의실이 나와요.', rankNote: '초록 숫자는 빈 강의실, 노란 숫자는 확인 필요 강의실 수예요.',
+      tapHint: '지도에서 건물을 눌러 자세한 강의실을 확인하세요', hintMap: '지도에서 건물이나 숫자를 눌러도 돼요.', hintCards: '카드를 누르면 빈 강의실이 나와요.', rankNote: '초록 숫자는 빈 강의실, 노란 숫자는 확인 필요 강의실 수예요.',
       bldStats: (f, m, b) => `빈 강의실 ${f} · 확인 필요 ${m} · 수업 중 ${b}`, listNote: (now) => `${now ? '현재' : '이 시간에'} 비어 있는 강의실, 1시간 안에 수업이 끝나는 강의실만 보여줍니다`, cardSub: (m, t) => `빈 강의실 · 확인 필요 ${m} · 전체 ${t}`,
       allBuildings: '건물 목록', kakao: '카카오맵', naver: '네이버 지도', google: '구글 지도', floor: (f) => f < 0 ? `B${-f}층` : `${f}층`, floorOther: '기타', endsAt: (t) => `${t} 수업 끝`, allBusy: '이 시간에는 모든 강의실에 수업이 있어요.', profTBA: '담당교수 미정',
       backTo: (b) => `← ${b} 빈 강의실`, courses: (n) => `이번 학기 수업 ${n}개`,
@@ -390,13 +386,13 @@ button { cursor: pointer; }
       days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], daysFull: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       terms: { '10': 'Spring', '11': 'Summer session', '20': 'Fall', '21': 'Winter session' }, sem: (y, t) => `${t} ${y}`,
       loadingSchool: 'Loading the school timetable', campus: 'Campus', global: 'Global Campus', medical: 'Medical Campus',
-      theme: 'Display mode', themeSystem: 'Match system setting', themeLight: 'Light mode', themeDark: 'Dark mode', lang: 'Language',
+      lang: 'Language',
       filters: 'Search options', day: 'Day', time: 'Time', now: 'Now', changeTime: 'Change day and time', byHour: 'Free rooms by hour', barAria: (h, n) => `${h}, ${n} free`, roomSearch: 'Room timetable', show: 'View', semester: 'Semester', loading: 'Loading timetable…',
       weeks: (n) => `${n}-week class`, multi: 'Multiple rooms', noMore: 'No more classes', free: 'Free', maybe: 'Check', busy: 'In class', nowPrefix: 'Now · ',
       counts: (f, m, b) => `<b class="f">${f}</b> free · <b class="m">${m}</b> to check · <b>${b}</b> in class`,
-      cardsFallback: "The map couldn't load, so buildings are shown as cards.", mapAria: (c) => `${c} map. Darker buildings have more free rooms.`,
+      cardsFallback: "The map couldn't load, so buildings are shown as cards.", mapAria: (c) => `${c} map. Lighter buildings have more free rooms.`,
       freeRooms: 'Free rooms', noClasses: 'No classes', noMapPos: 'Not on map', buildings: 'Buildings',
-      hintMap: 'You can also tap a building or number on the map.', hintCards: 'Tap a card to see its free rooms.', rankNote: 'Green numbers are free rooms; yellow numbers are rooms to check.',
+      tapHint: 'Tap a building on the map to see its rooms', hintMap: 'You can also tap a building or number on the map.', hintCards: 'Tap a card to see its free rooms.', rankNote: 'Green numbers are free rooms; yellow numbers are rooms to check.',
       bldStats: (f, m, b) => `${f} free · ${m} to check · ${b} in class`, listNote: (now) => `Showing only rooms free ${now ? 'now' : 'at this time'} and rooms whose class ends within the hour`, cardSub: (m, t) => `free · ${m} to check · ${t} total`,
       allBuildings: 'All buildings', kakao: 'KakaoMap', naver: 'Naver Map', google: 'Google Maps', floor: (f) => f < 0 ? `Basement ${-f}` : `Floor ${f}`, floorOther: 'Other', endsAt: (t) => `Ends ${t}`, allBusy: 'Every room has a class at this time.', profTBA: 'Instructor TBA',
       backTo: (b) => `← Free rooms in ${b}`, courses: (n) => `${n} classes this semester`,
@@ -420,13 +416,13 @@ button { cursor: pointer; }
       days: ['月', '火', '水', '木', '金', '土', '日'], daysFull: ['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日'],
       terms: { '10': '1学期', '11': '夏季学期', '20': '2学期', '21': '冬季学期' }, sem: (y, t) => `${y}年 ${t}`,
       loadingSchool: '学校の時間割を読み込み中', campus: 'キャンパス', global: 'グローバルキャンパス', medical: 'メディカルキャンパス',
-      theme: '表示モード', themeSystem: 'システム設定に合わせる', themeLight: 'ライトモード', themeDark: 'ダークモード', lang: '言語',
+      lang: '言語',
       filters: '検索条件', day: '曜日', time: '時刻', now: '今', changeTime: '曜日・時刻を変更', byHour: '時間帯別の空き教室', barAria: (h, n) => `${h}、空き教室 ${n}室`, roomSearch: '教室の時間割', show: '表示', semester: '学期', loading: '時間割を読み込み中…',
       weeks: (n) => `${n}週の授業`, multi: '複数教室', noMore: '以降授業なし', free: '空き', maybe: '要確認', busy: '授業中', nowPrefix: '今 · ',
       counts: (f, m, b) => `空き <b class="f">${f}</b> · 要確認 <b class="m">${m}</b> · 授業中 <b>${b}</b>`,
-      cardsFallback: '地図を読み込めなかったため、建物をカードで表示しています。', mapAria: (c) => `${c}の地図。色が濃い建物ほど空き教室が多いです。`,
+      cardsFallback: '地図を読み込めなかったため、建物をカードで表示しています。', mapAria: (c) => `${c}の地図。色が明るい建物ほど空き教室が多いです。`,
       freeRooms: '空き教室', noClasses: '授業なし', noMapPos: '地図に位置なし', buildings: '建物',
-      hintMap: '地図上の建物や数字をタップしても選べます。', hintCards: 'カードをタップすると空き教室が表示されます。', rankNote: '緑の数字は空き教室、黄色の数字は要確認の教室の数です。',
+      tapHint: '地図の建物をタップして、教室を詳しく確認できます', hintMap: '地図上の建物や数字をタップしても選べます。', hintCards: 'カードをタップすると空き教室が表示されます。', rankNote: '緑の数字は空き教室、黄色の数字は要確認の教室の数です。',
       bldStats: (f, m, b) => `空き ${f} · 要確認 ${m} · 授業中 ${b}`, listNote: (now) => `${now ? '現在' : 'この時間に'}空いている教室と、1時間以内に授業が終わる教室のみ表示します`, cardSub: (m, t) => `空き教室 · 要確認 ${m} · 全 ${t}`,
       allBuildings: '建物一覧', kakao: 'カカオマップ', naver: 'NAVER地図', google: 'Googleマップ', floor: (f) => f < 0 ? `地下${-f}階` : `${f}階`, floorOther: 'その他', endsAt: (t) => `${t} 終了`, allBusy: 'この時間はすべての教室で授業があります。', profTBA: '担当教員未定',
       backTo: (b) => `← ${b}の空き教室`, courses: (n) => `今学期の授業 ${n}件`,
@@ -450,13 +446,13 @@ button { cursor: pointer; }
       days: ['一', '二', '三', '四', '五', '六', '日'], daysFull: ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'],
       terms: { '10': '第1学期', '11': '夏季学期', '20': '第2学期', '21': '冬季学期' }, sem: (y, t) => `${y}年${t}`,
       loadingSchool: '正在加载学校课表', campus: '校区', global: '全球校区', medical: '医学校区',
-      theme: '显示模式', themeSystem: '跟随系统设置', themeLight: '浅色模式', themeDark: '深色模式', lang: '语言',
+      lang: '语言',
       filters: '筛选条件', day: '星期', time: '时间', now: '现在', changeTime: '更改星期和时间', byHour: '各时段空教室', barAria: (h, n) => `${h}，空教室 ${n} 间`, roomSearch: '查看教室课表', show: '查看', semester: '学期', loading: '正在加载课表…',
       weeks: (n) => `${n}周课程`, multi: '多个教室', noMore: '之后无课', free: '空闲', maybe: '需确认', busy: '上课中', nowPrefix: '现在 · ',
       counts: (f, m, b) => `空闲 <b class="f">${f}</b> 间 · 需确认 <b class="m">${m}</b> 间 · 上课中 <b>${b}</b> 间`,
-      cardsFallback: '地图加载失败，以卡片形式显示建筑。', mapAria: (c) => `${c}地图。颜色越深的建筑空教室越多。`,
+      cardsFallback: '地图加载失败，以卡片形式显示建筑。', mapAria: (c) => `${c}地图。颜色越浅的建筑空教室越多。`,
       freeRooms: '空教室', noClasses: '无课', noMapPos: '地图上无位置', buildings: '建筑',
-      hintMap: '也可以点击地图上的建筑或数字。', hintCards: '点击卡片查看空教室。', rankNote: '绿色数字为空教室数，黄色数字为需确认的教室数。',
+      tapHint: '点击地图上的建筑，查看具体教室', hintMap: '也可以点击地图上的建筑或数字。', hintCards: '点击卡片查看空教室。', rankNote: '绿色数字为空教室数，黄色数字为需确认的教室数。',
       bldStats: (f, m, b) => `空闲 ${f} · 需确认 ${m} · 上课中 ${b}`, listNote: (now) => `仅显示${now ? '当前' : '该时间'}空闲的教室和1小时内下课的教室`, cardSub: (m, t) => `空教室 · 需确认 ${m} · 共 ${t}`,
       allBuildings: '建筑列表', kakao: 'Kakao地图', naver: 'Naver地图', google: '谷歌地图', floor: (f) => f < 0 ? `地下${-f}层` : `${f}层`, floorOther: '其他', endsAt: (t) => `${t} 下课`, allBusy: '此时所有教室都有课。', profTBA: '任课教师待定',
       backTo: (b) => `← ${b} 空教室`, courses: (n) => `本学期课程 ${n} 门`,
@@ -480,13 +476,13 @@ button { cursor: pointer; }
       days: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], daysFull: ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ Nhật'],
       terms: { '10': 'Học kỳ 1', '11': 'Học kỳ hè', '20': 'Học kỳ 2', '21': 'Học kỳ đông' }, sem: (y, t) => `${t} năm ${y}`,
       loadingSchool: 'Đang tải thời khóa biểu của trường', campus: 'Cơ sở', global: 'Cơ sở Global', medical: 'Cơ sở Y khoa',
-      theme: 'Chế độ hiển thị', themeSystem: 'Theo cài đặt hệ thống', themeLight: 'Chế độ sáng', themeDark: 'Chế độ tối', lang: 'Ngôn ngữ',
+      lang: 'Ngôn ngữ',
       filters: 'Điều kiện tìm', day: 'Thứ', time: 'Giờ', now: 'Bây giờ', changeTime: 'Đổi thứ và giờ', byHour: 'Phòng trống theo giờ', barAria: (h, n) => `${h}, ${n} phòng trống`, roomSearch: 'Xem lịch phòng học', show: 'Xem', semester: 'Học kỳ', loading: 'Đang tải thời khóa biểu…',
       weeks: (n) => `Lớp ${n} tuần`, multi: 'Nhiều phòng', noMore: 'Hết lớp', free: 'Trống', maybe: 'Cần kiểm tra', busy: 'Đang có lớp', nowPrefix: 'Bây giờ · ',
       counts: (f, m, b) => `<b class="f">${f}</b> phòng trống · <b class="m">${m}</b> cần kiểm tra · <b>${b}</b> đang có lớp`,
-      cardsFallback: 'Không tải được bản đồ nên các tòa nhà được hiển thị dạng thẻ.', mapAria: (c) => `Bản đồ ${c}. Tòa nhà màu càng đậm càng nhiều phòng trống.`,
+      cardsFallback: 'Không tải được bản đồ nên các tòa nhà được hiển thị dạng thẻ.', mapAria: (c) => `Bản đồ ${c}. Tòa nhà màu càng nhạt càng nhiều phòng trống.`,
       freeRooms: 'Phòng trống', noClasses: 'Không có lớp', noMapPos: 'Không có trên bản đồ', buildings: 'Tòa nhà',
-      hintMap: 'Bạn cũng có thể chạm vào tòa nhà hoặc con số trên bản đồ.', hintCards: 'Chạm vào thẻ để xem phòng trống.', rankNote: 'Số màu xanh là phòng trống, số màu vàng là phòng cần kiểm tra.',
+      tapHint: 'Chạm vào tòa nhà trên bản đồ để xem chi tiết phòng học', hintMap: 'Bạn cũng có thể chạm vào tòa nhà hoặc con số trên bản đồ.', hintCards: 'Chạm vào thẻ để xem phòng trống.', rankNote: 'Số màu xanh là phòng trống, số màu vàng là phòng cần kiểm tra.',
       bldStats: (f, m, b) => `${f} trống · ${m} cần kiểm tra · ${b} đang có lớp`, listNote: (now) => `Chỉ hiển thị phòng ${now ? 'đang trống' : 'trống vào giờ này'} và phòng hết lớp trong vòng 1 giờ`, cardSub: (m, t) => `phòng trống · ${m} cần kiểm tra · tổng ${t}`,
       allBuildings: 'Danh sách tòa nhà', kakao: 'KakaoMap', naver: 'Naver Map', google: 'Google Maps', floor: (f) => f < 0 ? `Tầng hầm ${-f}` : `Tầng ${f}`, floorOther: 'Khác', endsAt: (t) => `Hết lớp ${t}`, allBusy: 'Giờ này phòng nào cũng có lớp.', profTBA: 'Chưa có giảng viên',
       backTo: (b) => `← Phòng trống ở ${b}`, courses: (n) => `${n} lớp trong học kỳ này`,
@@ -510,13 +506,13 @@ button { cursor: pointer; }
       days: ['Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'], daysFull: ['Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'],
       terms: { '10': '1-р улирал', '11': 'зуны улирал', '20': '2-р улирал', '21': 'өвлийн улирал' }, sem: (y, t) => `${y} оны ${t}`,
       loadingSchool: 'Сургуулийн хуваарийг ачаалж байна', campus: 'Кампус', global: 'Глобал кампус', medical: 'Анагаахын кампус',
-      theme: 'Дэлгэцийн горим', themeSystem: 'Системийн тохиргоог дагах', themeLight: 'Цайвар горим', themeDark: 'Бараан горим', lang: 'Хэл',
+      lang: 'Хэл',
       filters: 'Хайлтын нөхцөл', day: 'Гараг', time: 'Цаг', now: 'Одоо', changeTime: 'Гараг, цаг өөрчлөх', byHour: 'Цаг тутмын сул анги', barAria: (h, n) => `${h}, сул анги ${n}`, roomSearch: 'Ангийн хуваарь харах', show: 'Харах', semester: 'Улирал', loading: 'Хуваарь ачаалж байна…',
       weeks: (n) => `${n} долоо хоногийн хичээл`, multi: 'Олон анги', noMore: 'Цаашид хичээлгүй', free: 'Сул', maybe: 'Шалгах', busy: 'Хичээлтэй', nowPrefix: 'Одоо · ',
       counts: (f, m, b) => `Сул <b class="f">${f}</b> · Шалгах <b class="m">${m}</b> · Хичээлтэй <b>${b}</b>`,
-      cardsFallback: 'Газрын зураг ачаалагдсангүй тул барилгуудыг картаар харуулж байна.', mapAria: (c) => `${c} — газрын зураг. Өнгө нь тод барилгад сул анги олон.`,
+      cardsFallback: 'Газрын зураг ачаалагдсангүй тул барилгуудыг картаар харуулж байна.', mapAria: (c) => `${c} — газрын зураг. Өнгө нь цайвар барилгад сул анги олон.`,
       freeRooms: 'Сул анги', noClasses: 'Хичээлгүй', noMapPos: 'Газрын зурагт байхгүй', buildings: 'Барилга',
-      hintMap: 'Газрын зураг дээрх барилга эсвэл тоог дарж болно.', hintCards: 'Картыг дарвал сул ангиуд гарна.', rankNote: 'Ногоон тоо нь сул анги, шар тоо нь шалгах шаардлагатай ангийн тоо.',
+      tapHint: 'Газрын зураг дээрх барилгыг дарж ангиудыг дэлгэрэнгүй харна уу', hintMap: 'Газрын зураг дээрх барилга эсвэл тоог дарж болно.', hintCards: 'Картыг дарвал сул ангиуд гарна.', rankNote: 'Ногоон тоо нь сул анги, шар тоо нь шалгах шаардлагатай ангийн тоо.',
       bldStats: (f, m, b) => `Сул ${f} · Шалгах ${m} · Хичээлтэй ${b}`, listNote: (now) => `${now ? 'Одоо сул байгаа' : 'Энэ цагт сул'} анги болон 1 цагийн дотор хичээл нь дуусах ангийг л харуулна`, cardSub: (m, t) => `сул анги · Шалгах ${m} · Нийт ${t}`,
       allBuildings: 'Барилгын жагсаалт', kakao: 'KakaoMap', naver: 'Naver Map', google: 'Google Maps', floor: (f) => f < 0 ? `B${-f} давхар` : `${f}-р давхар`, floorOther: 'Бусад', endsAt: (t) => `${t}-д дуусна`, allBusy: 'Энэ цагт бүх ангид хичээл орж байна.', profTBA: 'Багш тодорхойгүй',
       backTo: (b) => `← ${b}: сул анги`, courses: (n) => `Энэ улиралд ${n} хичээл`,
@@ -759,6 +755,7 @@ button { cursor: pointer; }
   function renderMap(R) {
     const G = mapGroups(R);
     if (GEOS[S.campus]) drawSvgMap(G); else drawCards(G);
+    $('tapHint').hidden = !GEOS[S.campus];
     renderPanel(G);
   }
 
@@ -958,16 +955,7 @@ button { cursor: pointer; }
 
   const norm = (s) => s.replace(/\(M\)/g, '').replace(/[\s\-]/g, '').toLowerCase();
 
-  function applyTheme(t) {
-    const mode = t === 'light' || t === 'dark' ? t : 'system';
-    if (mode === 'system') document.documentElement.removeAttribute('data-mode');
-    else document.documentElement.setAttribute('data-mode', mode);
-    for (const b of $('themeSeg').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.t === mode));
-  }
-
   function bind() {
-    applyTheme(store.get('gc.theme'));
-    $('themeSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; store.set('gc.theme', b.dataset.t); applyTheme(b.dataset.t); };
     $('campusSeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.campus = b.dataset.c; S.mapBld = ''; S.room = null; store.set('gc.campus', S.campus); renderControls(); render(); };
     $('daySeg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.day = +b.dataset.d; S.nowMode = false; renderControls(); render(); };
     $('startSel').oninput = () => { const m = /^(\d{2}):(\d{2})/.exec($('startSel').value); if (!m) return; S.nowMode = false; S.ws = +m[1] + +m[2] / 60; S.we = S.ws + 1 / 60; $('nowBtn').setAttribute('aria-pressed', 'false'); render(); };
