@@ -52,7 +52,6 @@ button { cursor: pointer; }
 .brand p { margin: 4px 0 0; }
 .brand .tagline { font-size: 19px; color: var(--free); line-height: 1.35; }
 .brand #srcLine { margin-top: 8px; font-size: 12.5px; color: var(--ink-3); }
-.src-live { color: var(--free); font-weight: 600; }
 .tr { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--ink-3); line-height: 1.35; letter-spacing: 0; }
 .mp-h h2 .tr { font-size: 13px; margin-top: 2px; }
 .hdr-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -369,7 +368,7 @@ button { cursor: pointer; }
       lgRegular: '정규 수업', lgPart: '일부 기간 수업', lgMulti: '강의실 여러 곳', lgSel: '고른 시간',
       errEmpty: '강의실 이름을 입력하세요. 예: 가천관 612', errMany: (n) => `${n}곳이 맞아요. 건물 이름까지 입력해 보세요.`,
       errOther: '다른 캠퍼스 강의실이에요. 위에서 캠퍼스를 바꿔 보세요.', errNone: '이번 학기 수업이 있는 강의실 중에 찾지 못했어요.',
-      srcLive: (w, hm) => `학교 시간표 실시간 · ${w} ${hm} 확인`, today: '오늘', checking: '학교 서버 확인 중…', srcDaily: (d) => `자동 확인 · 마지막 변경 ${d}`, srcSnap: (d) => `저장본 ${d} 기준`, offline: ' · 학교 서버에 연결하지 못했어요',
+      checking: '학교 서버 확인 중…', srcSnap: (d) => `저장본 ${d} 기준`, offline: ' · 학교 서버에 연결하지 못했어요',
       noYet: '아직 시간표 없음', notPosted: (s) => `학교에 ${s} 시간표가 아직 올라오지 않았어요.`, fetching: '학교 서버에서 시간표 받는 중…',
       failShort: '학교 서버에 연결하지 못했어요', failLong: '학교 서버에 연결하지 못했어요. 잠시 후 새로고침해 주세요.',
       notes: [
@@ -399,7 +398,7 @@ button { cursor: pointer; }
       lgRegular: 'Regular class', lgPart: 'Part-term class', lgMulti: 'Multiple rooms', lgSel: 'Selected time',
       errEmpty: 'Enter a room, e.g. 가천관 612', errMany: (n) => `${n} rooms match. Add the building name too.`,
       errOther: 'That room is on the other campus. Switch campus above.', errNone: 'No room with classes this semester matches.',
-      srcLive: (w, hm) => `Live from the school · checked ${w} ${hm}`, today: 'today', checking: 'Checking the school server…', srcDaily: (d) => `Checked automatically · last changed ${d}`, srcSnap: (d) => `Saved copy from ${d}`, offline: " · couldn't reach the school server",
+      checking: 'Checking the school server…', srcSnap: (d) => `Saved copy from ${d}`, offline: " · couldn't reach the school server",
       noYet: 'No timetable yet', notPosted: (s) => `The ${s} timetable isn't posted yet.`, fetching: 'Getting the timetable from the school…',
       failShort: "Couldn't reach the school server", failLong: "Couldn't reach the school server. Try reloading in a moment.",
       notes: [
@@ -429,7 +428,7 @@ button { cursor: pointer; }
       lgRegular: '通常の授業', lgPart: '一部期間の授業', lgMulti: '複数教室', lgSel: '選んだ時刻',
       errEmpty: '教室名を入力してください。例：가천관 612', errMany: (n) => `${n}件該当します。建物名も入力してください。`,
       errOther: '別のキャンパスの教室です。上でキャンパスを切り替えてください。', errNone: '今学期に授業のある教室の中に見つかりませんでした。',
-      srcLive: (w, hm) => `学校の時間割（リアルタイム）· ${w} ${hm} 確認`, today: '今日', checking: '学校のサーバーを確認中…', srcDaily: (d) => `自動で確認 · 最終変更 ${d}`, srcSnap: (d) => `${d}時点の保存データ`, offline: ' · 学校のサーバーに接続できませんでした',
+      checking: '学校のサーバーを確認中…', srcSnap: (d) => `${d}時点の保存データ`, offline: ' · 学校のサーバーに接続できませんでした',
       noYet: '時間割未公開', notPosted: (s) => `${s}の時間割はまだ公開されていません。`, fetching: '学校から時間割を取得中…',
       failShort: '学校のサーバーに接続できませんでした', failLong: '学校のサーバーに接続できませんでした。しばらくしてから再読み込みしてください。',
       notes: [
@@ -459,7 +458,7 @@ button { cursor: pointer; }
       lgRegular: '常规课程', lgPart: '部分周期课程', lgMulti: '多个教室', lgSel: '所选时间',
       errEmpty: '请输入教室，例如：가천관 612', errMany: (n) => `有 ${n} 间教室匹配，请同时输入建筑名称。`,
       errOther: '该教室在另一个校区，请在上方切换校区。', errNone: '在本学期有课的教室中未找到。',
-      srcLive: (w, hm) => `学校课表实时 · ${w} ${hm} 已确认`, today: '今天', checking: '正在确认学校服务器…', srcDaily: (d) => `自动检查 · 最后变更 ${d}`, srcSnap: (d) => `${d} 保存版`, offline: ' · 无法连接学校服务器',
+      checking: '正在确认学校服务器…', srcSnap: (d) => `${d} 保存版`, offline: ' · 无法连接学校服务器',
       noYet: '暂无课表', notPosted: (s) => `学校尚未发布${s}课表。`, fetching: '正在从学校获取课表…',
       failShort: '无法连接学校服务器', failLong: '无法连接学校服务器，请稍后刷新。',
       notes: [
@@ -489,7 +488,7 @@ button { cursor: pointer; }
       lgRegular: 'Lớp thường', lgPart: 'Lớp học một phần học kỳ', lgMulti: 'Nhiều phòng', lgSel: 'Giờ đã chọn',
       errEmpty: 'Hãy nhập tên phòng, ví dụ: 가천관 612', errMany: (n) => `Có ${n} phòng khớp. Hãy nhập thêm tên tòa nhà.`,
       errOther: 'Phòng này ở cơ sở khác. Hãy đổi cơ sở ở phía trên.', errNone: 'Không tìm thấy trong các phòng có lớp ở học kỳ này.',
-      srcLive: (w, hm) => `Dữ liệu trực tiếp từ trường · kiểm tra ${w} lúc ${hm}`, today: 'hôm nay', checking: 'Đang kiểm tra máy chủ của trường…', srcDaily: (d) => `Kiểm tra tự động · thay đổi lần cuối ${d}`, srcSnap: (d) => `Bản lưu ngày ${d}`, offline: ' · không kết nối được máy chủ của trường',
+      checking: 'Đang kiểm tra máy chủ của trường…', srcSnap: (d) => `Bản lưu ngày ${d}`, offline: ' · không kết nối được máy chủ của trường',
       noYet: 'Chưa có thời khóa biểu', notPosted: (s) => `Trường chưa đăng thời khóa biểu ${s}.`, fetching: 'Đang lấy thời khóa biểu từ trường…',
       failShort: 'Không kết nối được máy chủ của trường', failLong: 'Không kết nối được máy chủ của trường. Hãy tải lại trang sau ít phút.',
       notes: [
@@ -519,7 +518,7 @@ button { cursor: pointer; }
       lgRegular: 'Тогтмол хичээл', lgPart: 'Улирлын хэсэгт ордог хичээл', lgMulti: 'Олон анги', lgSel: 'Сонгосон цаг',
       errEmpty: 'Ангийн нэрээ оруулна уу. Жишээ: 가천관 612', errMany: (n) => `${n} анги таарч байна. Барилгын нэрийг нэмж оруулна уу.`,
       errOther: 'Энэ анги нөгөө кампуст байна. Дээрээс кампусаа солино уу.', errNone: 'Энэ улиралд хичээлтэй ангиудаас олдсонгүй.',
-      srcLive: (w, hm) => `Сургуулийн хуваарь шууд · ${w} ${hm}-д шалгасан`, today: 'өнөөдөр', checking: 'Сургуулийн серверийг шалгаж байна…', srcDaily: (d) => `Автоматаар шалгадаг · сүүлд өөрчлөгдсөн ${d}`, srcSnap: (d) => `${d}-ны хадгалсан хувилбар`, offline: ' · сургуулийн серверт холбогдож чадсангүй',
+      checking: 'Сургуулийн серверийг шалгаж байна…', srcSnap: (d) => `${d}-ны хадгалсан хувилбар`, offline: ' · сургуулийн серверт холбогдож чадсангүй',
       noYet: 'Хуваарь хараахан гараагүй', notPosted: (s) => `${s}-ын хуваарь хараахан гараагүй байна.`, fetching: 'Сургуулиас хуваарь татаж байна…',
       failShort: 'Сургуулийн серверт холбогдож чадсангүй', failLong: 'Сургуулийн серверт холбогдож чадсангүй. Хэсэг хугацааны дараа дахин ачаална уу.',
       notes: [
@@ -1062,13 +1061,13 @@ button { cursor: pointer; }
 
   function setSource(t, src) {
     lastSrc = src; lastT = t;
-    const d = new Date(src.at || Date.now()), today = new Date().toDateString() === d.toDateString();
+    const d = new Date(src.at || Date.now());
     const day = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
-    const txt = src.kind === 'live' ? T().srcLive(today ? T().today : day, `${pad(d.getHours())}:${pad(d.getMinutes())}`)
-      : src.kind === 'daily' ? T().srcDaily(day)
+    // 평소(저장본이 최신이거나 학교에서 방금 받았을 때)에는 학기만 보여준다. 확인 중이거나 오래된 저장본일 때만 상태를 덧붙인다.
+    const txt = src.kind === 'live' || src.kind === 'daily' ? ''
       : src.kind === 'checking' ? T().checking
       : T().srcSnap(day) + (src.offline ? T().offline : '');
-    $('srcLine').innerHTML = `${esc(semLabel(t))} · <span class="${src.kind === 'live' || src.kind === 'daily' ? 'src-live' : ''}">${esc(txt)}</span>`;
+    $('srcLine').innerHTML = esc(semLabel(t)) + (txt ? ` · <span>${esc(txt)}</span>` : '');
   }
 
   function applyData(t, data, src) { ROOMS = build(data); renderControls(); render(); setSource(t, src); }
