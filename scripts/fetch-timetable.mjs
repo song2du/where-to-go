@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 가천대학교 "시간표 및 강의계획서 조회"(info.gachon.ac.kr)에서 학기 시간표를 받아 data/ 에 저장한다.
-// GitHub Actions에서 매일 실행된다. 데이터가 바뀌었을 때만 파일을 다시 쓴다.
+// GitHub Actions에서 개강 첫 달(3월·9월)에는 매일, 그 외에는 한 달에 한 번 실행된다. 데이터가 바뀌었을 때만 파일을 다시 쓴다.
 // 사용법: node scripts/fetch-timetable.mjs [연도-학기코드 ...]   예) node scripts/fetch-timetable.mjs 2027-10
 //   학기코드: 10 = 1학기, 11 = 여름계절, 20 = 2학기, 21 = 겨울계절. 인자가 없으면 지금 학기만 받고,
 //   지금 학기 데이터가 저장돼 있으면 지난 학기 데이터는 지운다.
@@ -64,10 +64,12 @@ const terms = manual
   : [termByDate()];
 
 const index = await readJSON('index.json', { default: '', semesters: [] });
-let changed = false;
+let changed = false, failed = false;
 for (const t of terms) {
   const id = idOf(t);
-  const campuses = await fetchTerm(t);
+  let campuses;
+  try { campuses = await fetchTerm(t); }
+  catch (e) { failed = true; console.error(`${id}: 학교 서버에서 받지 못함 —`, (e.cause && e.cause.message) || e.message); continue; }
   const n = scheduled(campuses);
   console.log(`${id}: 수업 ${Object.values(campuses).flat().length}개, 시간·강의실 있는 수업 ${n}개`);
   if (n < MIN_SCHEDULED) { console.log(`${id}: 아직 시간표가 나오지 않아 건너뜀`); continue; }
@@ -92,12 +94,17 @@ if (!manual && index.semesters.some((s) => s.id === cur)) {
 index.default = index.semesters.some((s) => s.id === cur) ? cur : (index.semesters[0] || {}).id || '';
 await writeFile(new URL('index.json', DATA), JSON.stringify(index, null, 1) + '\n');
 
-// 확인 기록은 데이터가 바뀌었을 때와 지난 기록에서 28일이 지났을 때 남긴다.
-// 페이지는 이 기록이 35일 넘게 없으면 자동 갱신이 멈춘 것으로 보고 학교 서버에서 직접 받는다.
-// 공개 저장소의 예약 실행은 60일 동안 저장소 활동이 없으면 꺼지므로, 이 기록이 커밋을 만들어 실행을 유지하는 역할도 한다.
+// 확인 기록(checkedAt)은 데이터가 바뀌었을 때와 지난 기록에서 28일이 지났을 때 남긴다.
+// 페이지는 이 기록이 75일 넘게 없으면 자동 갱신이 멈춘 것으로 보고 학교 서버에서 직접 받는다.
+// 공개 저장소의 예약 실행은 60일 동안 저장소 활동이 없으면 꺼진다. 그래서 학교 서버에 연결하지 못한 날에도
+// 시도 기록(triedAt)을 28일에 한 번은 남겨 커밋이 생기게 한다. triedAt은 페이지가 쓰지 않는다.
 const now = kst();
 const status = await readJSON('status.json', {});
-const sinceCheck = status.checkedAt ? (Date.parse(now.iso) - Date.parse(status.checkedAt)) / 864e5 : Infinity;
-if (changed || !(sinceCheck < 28)) {
-  await writeFile(new URL('status.json', DATA), JSON.stringify({ checkedAt: now.iso }, null, 1) + '\n');
+const daysSince = (d) => (d ? (Date.parse(now.iso) - Date.parse(d)) / 864e5 : Infinity);
+const writeStatus = (o) => writeFile(new URL('status.json', DATA), JSON.stringify(o, null, 1) + '\n');
+if (!failed) {
+  if (changed || !(daysSince(status.checkedAt) < 28)) await writeStatus({ checkedAt: now.iso });
+} else {
+  if (!(Math.min(daysSince(status.checkedAt), daysSince(status.triedAt)) < 28)) await writeStatus({ ...status, triedAt: now.iso });
+  process.exitCode = 1; // 실패한 실행으로 표시해서 알림이 가게 한다
 }
